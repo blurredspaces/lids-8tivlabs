@@ -70,7 +70,6 @@
     /* ---------- the form ---------- */
     form { margin-top: 24px; text-align: left; }
 
-    .step { font-size: 0.75rem; color: var(--ink-dim); margin-bottom: 6px; }
 
     label { display: block; font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
 
@@ -168,16 +167,15 @@
     <div class="log" id="log" aria-live="polite"></div>
 
     <form id="signin" novalidate>
-      <p class="step" id="step">Step 1 of 2</p>
-      <label for="field" id="label">Your name</label>
-      <div class="field">
-        <input id="field" name="name" type="text" maxlength="40" placeholder="Type your name"
-               autocomplete="name" autocapitalize="words" spellcheck="false" enterkeyhint="next"
+      <label for="field" id="label">Password</label>
+      <div class="field has-toggle">
+        <input id="field" name="password" type="password" maxlength="128" placeholder="Type the password"
+               autocomplete="current-password" autocapitalize="off" spellcheck="false" enterkeyhint="go"
                aria-describedby="error" autofocus>
-        <button class="toggle" id="toggle" type="button" hidden aria-controls="field">Show</button>
+        <button class="toggle" id="toggle" type="button" aria-controls="field">Show</button>
       </div>
       <p class="error" id="error" role="alert"></p>
-      <button class="submit" id="submit" type="submit">Next</button>
+      <button class="submit" id="submit" type="submit">Sign in</button>
     </form>
 
     <p class="reply" id="reply" aria-live="polite" hidden></p>
@@ -186,43 +184,14 @@
   <script>
     const form = document.getElementById('signin');
     const input = document.getElementById('field');
-    const label = document.getElementById('label');
-    const stepText = document.getElementById('step');
     const toggle = document.getElementById('toggle');
     const error = document.getElementById('error');
     const submit = document.getElementById('submit');
     const log = document.getElementById('log');
     const reply = document.getElementById('reply');
     const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    const STEPS = {
-      name: { n: 1, label: 'Your name', placeholder: 'Type your name', button: 'Next', type: 'text', max: 40, auto: 'name', enter: 'next' },
-      password: { n: 2, label: 'Password', placeholder: 'Type the password', button: 'Sign in', type: 'password', max: 128, auto: 'current-password', enter: 'go' },
-    };
-    let step = 'name';
-    let name = '';
+    const SIGN_IN = 'Sign in';
     let busy = false;
-
-    function showStep(key) {
-      const s = STEPS[key];
-      step = key;
-      stepText.textContent = `Step ${s.n} of 2`;
-      label.textContent = s.label;
-      input.type = s.type;
-      input.name = key;
-      input.placeholder = s.placeholder;
-      input.maxLength = s.max;
-      input.autocomplete = s.auto;
-      input.enterKeyHint = s.enter;
-      input.autocapitalize = key === 'name' ? 'words' : 'off';
-      input.value = '';
-      submit.textContent = s.button;
-      toggle.hidden = key !== 'password';
-      toggle.parentElement.classList.toggle('has-toggle', !toggle.hidden);
-      toggle.textContent = 'Show';
-      // the same field stays focused between steps, so a phone keyboard stays open
-      input.focus({ preventScroll: true });
-    }
 
     function setError(message) {
       error.textContent = message;
@@ -279,8 +248,7 @@
 
     input.addEventListener('input', () => { if (error.textContent) setError(''); });
 
-    // pressing Next, Sign in or Show shouldn't pull focus off the field,
-    // which would close the phone keyboard between steps
+    // pressing Sign in or Show shouldn't pull focus off the field, which would close the phone keyboard
     [submit, toggle].forEach((btn) => btn.addEventListener('mousedown', (e) => e.preventDefault()));
 
     toggle.addEventListener('click', () => {
@@ -296,17 +264,10 @@
       if (busy) return;
       const value = input.value;
 
-      if (step === 'name') {
-        if (!value.trim()) { setError('Type your name, then tap Next.'); return input.focus(); }
-        name = value.trim();
-        addLine(`Your name? ${name}`);
-        return showStep('password');
-      }
-
       if (!value) { setError('Type the password, then tap Sign in.'); return input.focus(); }
       setBusy(true, 'Checking…');
       const result = await checkPassword(value);
-      setBusy(false, STEPS.password.button);
+      setBusy(false, SIGN_IN);
 
       if (result === 'wrong') {
         input.value = '';
@@ -321,7 +282,7 @@
       addLine(`Password? ${'•'.repeat(value.length)}`);
       form.hidden = true;
       input.blur();
-      typeOut(`Thank you, ${name}. Here is the latest on the LIDS campaign.`, () => {
+      typeOut('Thank you. Here is the latest on the LIDS campaign.', () => {
         // give people a beat to read the reply, then open the one-sheet
         setTimeout(() => { location.href = 'onesheet.html'; }, 2000);
       });
