@@ -65,5 +65,5 @@ const TIMELINE = [
   { date: '2026-10-20', what: 'Episode 4', phase: 'Phase 2: Sports Equinox (NBA, NFL, MLB)' },
   { date: '2026-11-14', what: 'In-store activation, NYC' },
   { label: 'Live', live: true, what: 'Long-form YouTube EP1: Lids Hand Off, on the @lids channel' },
-  { label: 'In production', what: 'Long-form YouTube EP2: Fits From The Streets x LIDS: NYC Pull Up' },
+  { label: 'Preview ready', what: 'Long-form YouTube EP2: Fits From The Streets x LIDS: NYC Pull Up' },
 ];
