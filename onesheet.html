@@ -468,6 +468,14 @@
     .lf-note { max-width: 60ch; }
     .lf-actions { display: flex; flex-wrap: wrap; gap: 10px; }
     .lf-feature .ep-cta { margin-top: 0; }
+    /* the newest cut, pulled to the top and ringed in red */
+    .lf-highlight {
+      border-color: rgba(250, 39, 61, 0.55);
+      box-shadow:
+        0 0 0 1px rgba(250, 39, 61, 0.35),
+        0 18px 48px -18px rgba(250, 39, 61, 0.45),
+        0 4px 14px -6px rgba(0, 0, 0, 0.5);
+    }
     .totals-band { margin-top: var(--space-7); }
 
     footer {
@@ -559,9 +567,28 @@
     <section class="lf-section" aria-labelledby="lf-title">
       <div class="section-head">
         <h2 id="lf-title">Long-form YouTube</h2>
-        <p>Episode 1, Lids Hand Off, is live on the @lids YouTube channel. Episode 2, NYC Pull Up, is ready to preview.</p>
+        <p>New: the Episode 2 preview, NYC Pull Up, is ready to watch and download. Episode 1, Lids Hand Off, is live on the @lids YouTube channel.</p>
       </div>
       <div class="longform">
+        <article class="lf lf-feature lf-highlight reveal" data-reveal>
+          <div class="lf-video">
+            <iframe src="https://player.vimeo.com/video/1253604671?h=39a6943750&amp;badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479"
+                    allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin" title="Fits From The Streets x LIDS: NYC Pull Up preview"></iframe>
+          </div>
+          <div class="lf-top">
+            <svg class="yt-icon" viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#fa273d"/><path d="M11 6l7 4-7 4z" fill="#fff"/></svg>
+            <span class="chip is-live">New preview</span>
+          </div>
+          <h3>EP2: Fits From The Streets x LIDS: NYC Pull Up</h3>
+          <p class="lf-meta"><span>Long-form YouTube</span><span>Shot <b>Sat Nov 14</b> at Lids NYC</span></p>
+          <div class="lf-actions">
+          <a class="ep-cta" href="https://player.vimeo.com/progressive_redirect/download/1253604671/rendition/720p/lids_ffts_v2%20%28720p%29.mp4?loc=external&amp;signature=155b36b6b66b91291a3587434ae4458742a915f1680a847616cf685d0c4a7202" target="_blank" rel="noopener" download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>
+            Download <small>720p</small>
+          </a>
+          </div>
+        </article>
         <article class="lf lf-feature reveal" data-reveal>
           <div class="lf-video">
             <iframe src="https://www.youtube-nocookie.com/embed/_E_Uo4BDQ1s?rel=0"
@@ -580,19 +607,6 @@
             Watch on YouTube
           </a>
           </div>
-        </article>
-        <article class="lf lf-feature reveal" data-reveal>
-          <div class="lf-video">
-            <iframe src="https://player.vimeo.com/video/1253604671?h=39a6943750&amp;badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479"
-                    allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
-                    referrerpolicy="strict-origin-when-cross-origin" title="Fits From The Streets x LIDS: NYC Pull Up preview"></iframe>
-          </div>
-          <div class="lf-top">
-            <svg class="yt-icon" viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#fa273d"/><path d="M11 6l7 4-7 4z" fill="#fff"/></svg>
-            <span class="chip">Preview</span>
-          </div>
-          <h3>EP2: Fits From The Streets x LIDS: NYC Pull Up</h3>
-          <p class="lf-meta"><span>Long-form YouTube</span><span>Shot <b>Sat Nov 14</b> at Lids NYC</span></p>
         </article>
       </div>
     </section>
